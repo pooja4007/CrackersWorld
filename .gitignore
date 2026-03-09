@@ -1,5 +1,11 @@
 notepad .gitignore
 ```
+Add these lines at the top:
+```
+# Eclipse IDE — contains secrets
+.metadata/
+backend/.metadata/
+**/.metadata/
 
 Paste this:
 ```
