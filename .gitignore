@@ -1,0 +1,43 @@
+notepad .gitignore
+```
+
+Paste this:
+```
+# Backend build files
+backend/target/
+backend/*.jar
+backend/*.war
+
+# Frontend dependencies and build
+frontend/node_modules/
+frontend/build/
+frontend/dist/
+
+# Environment/secret files
+frontend/.env
+frontend/.env.local
+backend/src/main/resources/application-local.properties
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+```
+
+Save and close.
+
+---
+
+## Step 3 — Create a New GitHub Repository
+
+Go to **github.com** → **"+"** → **"New repository"**
+- Name it: `CrackersWorld`
+- ⚠️ Do NOT check "Add a README"
+- Click **"Create repository"**
+- Copy the URL:
+```
+https://github.com/pooja4007/CrackersWorld.git

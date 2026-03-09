@@ -1,0 +1,305 @@
+/* ══════════════════════════════════════════════════════════
+   CRACKERS WORLD — Global Styles
+   Theme: Green #1b5e20 · Gold #ffd700 · White #ffffff
+══════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+/* ── CSS VARIABLES ─────────────────────────────────────── */
+:root {
+  /* Primary Colors */
+  --green:          #1b5e20;
+  --green-mid:      #2e7d32;
+  --green-light:    #43a047;
+  --green-pale:     #e8f5e9;
+  --green-border:   #c8e6c9;
+
+  --gold:           #ffd700;
+  --gold-dark:      #f9a825;
+  --gold-light:     #fff8dc;
+
+  --white:          #ffffff;
+  --off-white:      #f8f9fa;
+  --soft-white:     #f4f6f4;
+
+  /* Text */
+  --text-dark:      #1a1a1a;
+  --text-mid:       #444444;
+  --text-light:     #777777;
+  --text-muted:     #aaaaaa;
+
+  /* Borders & Shadows */
+  --border:         #e8e8e8;
+  --border-green:   #c8e6c9;
+  --shadow-sm:      0 2px 8px rgba(0,0,0,0.06);
+  --shadow-md:      0 4px 20px rgba(0,0,0,0.1);
+  --shadow-lg:      0 8px 40px rgba(0,0,0,0.14);
+  --shadow-green:   0 4px 20px rgba(27,94,32,0.15);
+
+  /* Sizing */
+  --nav-height:     72px;
+  --container:      1200px;
+  --radius:         12px;
+  --radius-sm:      8px;
+  --radius-xs:      6px;
+
+  /* Legacy aliases (keep for compatibility) */
+  --brand-gold:     #ffd700;
+  --brand-orange:   #ff6b35;
+  --brand-red:      #e63946;
+  --brand-muted:    #777777;
+  --font-display:   'Poppins', sans-serif;
+  --font-heading:   'Poppins', sans-serif;
+  --font-body:      'Poppins', sans-serif;
+}
+
+/* ── RESET ─────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--white);
+  color: var(--text-dark);
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── SCROLLBAR ─────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: var(--green-mid); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--green); }
+
+/* ── SELECTION ─────────────────────────────────────────── */
+::selection { background: var(--gold); color: var(--text-dark); }
+
+/* ── BASE ELEMENTS ─────────────────────────────────────── */
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button { cursor: pointer; font-family: 'Poppins', sans-serif; }
+input, textarea, select { font-family: 'Poppins', sans-serif; }
+
+ul, ol { list-style: none; }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.25;
+  color: var(--text-dark);
+}
+
+/* ── CONTAINER ─────────────────────────────────────────── */
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+
+/* ── UTILITY CLASSES ───────────────────────────────────── */
+.text-green  { color: var(--green); }
+.text-gold   { color: var(--gold-dark); }
+.text-muted  { color: var(--text-muted); }
+.text-center { text-align: center; }
+
+.bg-green    { background: var(--green); }
+.bg-pale     { background: var(--green-pale); }
+.bg-white    { background: var(--white); }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+
+/* ── SHARED BUTTONS ────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--green);
+  color: #fff;
+  border: none;
+  padding: 12px 28px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: var(--radius-sm);
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-primary:hover {
+  background: var(--green-mid);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-green);
+}
+.btn-primary:active { transform: translateY(0); }
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--gold);
+  color: var(--text-dark);
+  border: none;
+  padding: 12px 28px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: var(--radius-sm);
+  transition: background 0.2s, transform 0.2s;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-gold:hover { background: var(--gold-dark); transform: translateY(-2px); }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--green);
+  border: 1.5px solid var(--green);
+  padding: 11px 26px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-outline:hover { background: var(--green); color: #fff; }
+
+/* ── BADGES ────────────────────────────────────────────── */
+.badge {
+  display: inline-block;
+  background: var(--green);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.badge-gold {
+  background: var(--gold);
+  color: var(--text-dark);
+}
+.badge-red {
+  background: #e63946;
+  color: #fff;
+}
+
+/* ── SECTION TITLE ─────────────────────────────────────── */
+.section-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(22px, 3.5vw, 36px);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--text-dark);
+}
+.section-title span { color: var(--green); }
+
+/* ── FORM INPUTS ───────────────────────────────────────── */
+.form-input {
+  width: 100%;
+  background: #fff;
+  border: 1.5px solid var(--border-green);
+  color: var(--text-dark);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: 'Poppins', sans-serif;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+.form-input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(27,94,32,0.08);
+}
+.form-input::placeholder { color: var(--text-muted); }
+
+/* ── LOADING SPINNER ───────────────────────────────────── */
+.spinner {
+  width: 36px; height: 36px;
+  border: 3px solid var(--border-green);
+  border-top-color: var(--green);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* ── CARD HOVER ────────────────────────────────────────── */
+.card-hover {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ── STARS ─────────────────────────────────────────────── */
+.stars { color: var(--gold); letter-spacing: 2px; }
+
+/* ── ANIMATIONS ────────────────────────────────────────── */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(27,94,32,0.2); }
+  50%       { box-shadow: 0 0 0 10px rgba(27,94,32,0); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.page-enter { animation: fadeUp 0.4s ease forwards; }
+
+/* ── RESPONSIVE CONTAINER ──────────────────────────────── */
+@media (max-width: 1024px) {
+  .container { padding: 0 20px; }
+}
+@media (max-width: 768px) {
+  html { font-size: 15px; }
+  .container { padding: 0 16px; }
+  .btn-primary,
+  .btn-gold,
+  .btn-outline { padding: 10px 22px; font-size: 13px; }
+}
+@media (max-width: 480px) {
+  html { font-size: 14px; }
+  .container { padding: 0 14px; }
+}

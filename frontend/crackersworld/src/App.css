@@ -1,0 +1,167 @@
+/* ══════════════════════════════════════════════════════════
+   CRACKERS WORLD — App Layout
+   Wraps everything: Navbar + Page + Footer
+══════════════════════════════════════════════════════════ */
+
+/* ── ROOT LAYOUT ───────────────────────────────────────── */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #ffffff;
+  overflow-x: hidden;
+  /* Remove Vite defaults */
+  max-width: unset;
+  margin: 0;
+  padding: 0;
+  text-align: unset;
+}
+
+/* ── MAIN CONTENT ──────────────────────────────────────── */
+main,
+.app-main {
+  flex: 1;
+  width: 100%;
+}
+
+/* ── PAGE WRAPPER ──────────────────────────────────────── */
+/* Pushes content below fixed navbar */
+.page-wrapper {
+  padding-top: var(--nav-height, 72px);
+  min-height: calc(100vh - var(--nav-height, 72px));
+}
+
+/* ── LOADING SCREEN ────────────────────────────────────── */
+.app-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  gap: 16px;
+  background: #fff;
+}
+.app-loading-icon {
+  font-size: 48px;
+  animation: float 2s ease-in-out infinite;
+}
+.app-loading-text {
+  font-size: 13px;
+  color: #888;
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: 1px;
+}
+
+/* ── ERROR BOUNDARY ────────────────────────────────────── */
+.app-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: 16px;
+  text-align: center;
+  padding: 40px 24px;
+}
+.app-error h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+.app-error p {
+  font-size: 14px;
+  color: #777;
+  max-width: 400px;
+}
+
+/* ── TOAST / NOTIFICATIONS ─────────────────────────────── */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.toast {
+  background: #fff;
+  border: 1.5px solid #c8e6c9;
+  border-left: 4px solid #1b5e20;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-size: 13px;
+  font-family: 'Poppins', sans-serif;
+  color: #333;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  animation: slideIn 0.25s ease;
+  max-width: 320px;
+}
+.toast--success { border-left-color: #1b5e20; }
+.toast--error   { border-left-color: #e63946; }
+.toast--warning { border-left-color: #f9a825; }
+
+/* ── PAGE TRANSITIONS ──────────────────────────────────── */
+.route-enter      { animation: fadeUp 0.3s ease forwards; }
+.route-exit       { animation: fadeOut 0.2s ease forwards; }
+
+@keyframes fadeOut {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-10px); }
+}
+
+/* ── BACK TO TOP ───────────────────────────────────────── */
+.back-to-top {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #1b5e20;
+  color: #fff;
+  border: none;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(27,94,32,0.3);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  z-index: 500;
+}
+.back-to-top:hover {
+  background: #2e7d32;
+  transform: translateY(-2px);
+}
+
+/* ── MOBILE BOTTOM SAFE AREA ───────────────────────────── */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .app-footer-wrap {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* ── RESPONSIVE ────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .toast-container {
+    bottom: 16px;
+    right: 12px;
+    left: 12px;
+  }
+  .toast { max-width: 100%; }
+
+  .back-to-top {
+    bottom: 20px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-wrapper {
+    padding-top: var(--nav-height, 72px);
+  }
+}

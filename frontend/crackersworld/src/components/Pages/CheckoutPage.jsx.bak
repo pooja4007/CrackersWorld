@@ -1,0 +1,54 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+
+// ---- CheckoutPage (stub - full implementation with Stripe in next phase) ----
+export function CheckoutPage() {
+  return (
+    <div style={{ paddingTop: 'var(--nav-height)', minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ textAlign: 'center', padding: '40px' }}>
+        <div style={{ fontSize: '64px', marginBottom: '24px' }}>💳</div>
+        <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '28px', marginBottom: '12px' }}>Checkout</h2>
+        <p style={{ color: 'var(--brand-muted)', marginBottom: '24px' }}>
+          Full checkout with Stripe payment is ready in the backend.<br/>
+          Connect it with your Stripe keys to complete the flow.
+        </p>
+        <Link to="/cart" className="btn-outline" style={{ marginRight: '12px' }}>← Back to Cart</Link>
+        <Link to="/products" className="btn-primary">Continue Shopping</Link>
+      </div>
+    </div>
+  );
+}
+
+// ---- OrderSuccessPage ----
+export function OrderSuccessPage() {
+  return (
+    <div style={{ paddingTop: 'var(--nav-height)', minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ textAlign: 'center', padding: '40px' }}>
+        <div style={{ fontSize: '80px', marginBottom: '24px', animation: 'float 2s ease-in-out infinite' }}>🎆</div>
+        <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '36px', marginBottom: '12px', background: 'linear-gradient(135deg, var(--brand-gold), var(--brand-orange))', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+          Order Placed Successfully!
+        </h2>
+        <p style={{ color: 'var(--brand-muted)', marginBottom: '32px', fontSize: '16px' }}>
+          Your crackers are on their way. Get ready to light up the celebrations! 🎇
+        </p>
+        <Link to="/products" className="btn-primary">Continue Shopping 🛒</Link>
+      </div>
+    </div>
+  );
+}
+
+// ---- ProfilePage (stub) ----
+export function ProfilePage() {
+  return (
+    <div style={{ paddingTop: 'var(--nav-height)', minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ textAlign: 'center', padding: '40px' }}>
+        <div style={{ fontSize: '64px', marginBottom: '24px' }}>👤</div>
+        <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '28px', marginBottom: '12px' }}>My Profile</h2>
+        <p style={{ color: 'var(--brand-muted)', marginBottom: '24px' }}>
+          Profile management, order history and address book — ready for Phase 2.
+        </p>
+        <Link to="/" className="btn-primary">← Back to Home</Link>
+      </div>
+    </div>
+  );
+}
