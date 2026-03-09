@@ -40,4 +40,16 @@ Go to **github.com** → **"+"** → **"New repository"**
 - Click **"Create repository"**
 - Copy the URL:
 ```
-https://github.com/pooja4007/CrackersWorld.git
+https://github.com/pooja4007/CrackersWorld.gitnotepad F:\crackersworld\.gitignore
+```
+
+**Step 2 — Add these lines:**
+```
+# Eclipse / Spring Tool Suite IDE files — contains secrets
+backend/.metadata/
+.metadata/
+
+# Also add these to be safe
+backend/.settings/
+backend/.classpath
+backend/.project
